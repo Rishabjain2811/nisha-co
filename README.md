@@ -6,7 +6,7 @@ Next.js 16 · TypeScript · Tailwind CSS 4 · Supabase (Postgres + Auth + RLS).
 ## Features
 
 - **Public site** — editorial homepage, services, how-it-works, about, FAQ, contact, WhatsApp CTAs.
-- **Customer auth** — email/password sign-up and sign-in with a persistent session; profiles, saved addresses, booking history.
+- **Customer auth** — email/password sign-up and sign-in with a persistent session; registration collects a 10-digit phone number without OTP; profiles, saved addresses, booking history.
 - **Booking flow** — service → details → address → live date/time slots → review → submit as **PENDING**.
 - **Availability engine** — weekly hours, slot intervals, blocked dates/slots, pending-hold expiry, overlap prevention via a transactional `create_booking` RPC.
 - **Pricing** — service prices set by admin (blank = "on request"), travel charges (fixed / area-based / manual / TBC), per-booking manual overrides.

@@ -16,6 +16,7 @@ export function AuthForm() {
 
   const [isSignUp, setIsSignUp] = useState(false);
   const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,6 +32,12 @@ export function AuthForm() {
     setError(null);
     setInfo(null);
 
+    if (isSignUp && !/^\d{10}$/.test(phone)) {
+      setError("Enter a valid 10-digit mobile number.");
+      setBusy(false);
+      return;
+    }
+
     if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
       setError("Login is unavailable because Supabase has not been configured. Add .env.local and restart the app.");
       setBusy(false);
@@ -44,7 +51,7 @@ export function AuthForm() {
             email: email.trim(),
             password,
             options: {
-              data: { full_name: name.trim() },
+              data: { full_name: name.trim(), phone },
               emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
             },
           })
@@ -91,6 +98,26 @@ export function AuthForm() {
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
+        </div>
+      )}
+      {isSignUp && (
+        <div>
+          <label className="label" htmlFor="auth-phone">Mobile number</label>
+          <input
+            id="auth-phone"
+            className="input"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            placeholder="10-digit mobile number"
+            maxLength={10}
+            pattern="[0-9]{10}"
+            title="Enter exactly 10 digits"
+            required
+            value={phone}
+            onChange={(event) => setPhone(event.target.value.replace(/\D/g, "").slice(0, 10))}
+          />
+          <p className="mt-1.5 text-xs text-greige">No verification code needed.</p>
         </div>
       )}
       <div>
