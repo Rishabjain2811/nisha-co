@@ -32,22 +32,21 @@ export function AuthForm() {
     setError(null);
     setInfo(null);
 
-    if (isSignUp && !/^\d{10}$/.test(phone)) {
-      setError("Enter a valid 10-digit mobile number.");
-      setBusy(false);
-      return;
-    }
-
-    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-      setError("Login is unavailable because Supabase has not been configured. Add .env.local and restart the app.");
-      setBusy(false);
-      return;
-    }
-
+    let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
+      if (isSignUp && !/^\d{10}$/.test(phone)) {
+        setError("Enter a valid 10-digit mobile number.");
+        return;
+      }
+
+      if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+        setError("Login is unavailable because Supabase has not been configured. Add .env.local and restart the app.");
+        return;
+      }
+
       const supabase = createClient();
-      const result = isSignUp
-        ? await supabase.auth.signUp({
+      const request = isSignUp
+        ? supabase.auth.signUp({
             email: email.trim(),
             password,
             options: {
@@ -55,11 +54,19 @@ export function AuthForm() {
               emailRedirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`,
             },
           })
-        : await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        : supabase.auth.signInWithPassword({ email: email.trim(), password });
+      const result = await Promise.race([
+        request,
+        new Promise<never>((_, reject) => {
+          timeout = setTimeout(
+            () => reject(new Error("The sign-in request timed out. Check your internet connection and try again.")),
+            15000
+          );
+        }),
+      ]);
 
       if (result.error) {
-        setError(result.error.message);
-        setBusy(false);
+        setError(getAuthErrorMessage(result.error.message));
         return;
       }
 
@@ -67,14 +74,19 @@ export function AuthForm() {
         setInfo("Account created. Check your email to confirm it, then sign in with your password.");
         setIsSignUp(false);
         setPassword("");
-        setBusy(false);
         return;
       }
 
       router.push(next);
       router.refresh();
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Unable to sign in. Please try again.");
+      setError(
+        cause instanceof Error
+          ? getAuthErrorMessage(cause.message)
+          : "Unable to sign in. Please try again."
+      );
+    } finally {
+      if (timeout) clearTimeout(timeout);
       setBusy(false);
     }
   }
@@ -166,4 +178,28 @@ export function AuthForm() {
       </p>
     </form>
   );
+}
+
+function getAuthErrorMessage(message: string): string {
+  const normalized = message.toLowerCase();
+  if (normalized.includes("invalid login credentials")) {
+    return "Email or password is incorrect. Check your details or create an account.";
+  }
+  if (normalized.includes("email not confirmed")) {
+    return "Please confirm your email before signing in. Check your inbox and spam folder.";
+  }
+  if (normalized.includes("already registered") || normalized.includes("user already registered")) {
+    return "An account with this email already exists. Switch to sign in instead.";
+  }
+  if (
+    normalized.includes("fetch") ||
+    normalized.includes("network") ||
+    normalized.includes("timed out") ||
+    normalized.includes("timeout")
+  ) {
+    return message.includes("timed out")
+      ? message
+      : "Unable to reach the sign-in service. Check your internet connection and try again.";
+  }
+  return message;
 }
