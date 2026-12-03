@@ -12,7 +12,7 @@ export function AuthForm() {
   const next =
     requestedNext?.startsWith("/") && !requestedNext.startsWith("//")
       ? requestedNext
-      : "/dashboard";
+      : "/";
 
   const [isSignUp, setIsSignUp] = useState(false);
   const [name, setName] = useState("");

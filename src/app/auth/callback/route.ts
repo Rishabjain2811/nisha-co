@@ -7,7 +7,7 @@ export async function GET(request: NextRequest) {
   const next =
     requestedNext?.startsWith("/") && !requestedNext.startsWith("//")
       ? requestedNext
-      : "/dashboard";
+      : "/";
 
   if (!code) {
     return NextResponse.redirect(new URL("/auth/login?error=confirmation", request.url));
