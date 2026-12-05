@@ -33,7 +33,7 @@ interface Props {
 }
 
 const COOKING_FIELDS = [
-  { key: "foodPreference", label: "Food preference", options: ["Veg", "Non-veg", "Eggetarian", "Vegan", "Jain"] },
+  { key: "foodPreference", label: "Food preference", options: ["Veg", "Jain"] },
   { key: "cuisine", label: "Cuisine preference", options: ["Indian", "North Indian", "South Indian", "Continental", "Chinese", "Multi-cuisine", "Custom"] },
   { key: "dishes", label: "Number of dishes", options: ["1–2", "3–4", "5–6", "7+"] },
 ];

@@ -122,9 +122,16 @@ export function Navbar() {
             ))}
             <div className="h-px bg-line/80" />
             {authed ? (
-              <Link href="/dashboard" className="text-sm font-semibold tracking-[0.12em] uppercase text-charcoal">
-                My Account
-              </Link>
+              <>
+                {isAdmin && (
+                  <Link href="/admin" className="text-sm font-semibold tracking-[0.12em] uppercase text-charcoal">
+                    Admin
+                  </Link>
+                )}
+                <Link href="/dashboard" className="text-sm font-semibold tracking-[0.12em] uppercase text-charcoal">
+                  My Account
+                </Link>
+              </>
             ) : (
               <Link href="/auth/login" className="text-sm font-semibold tracking-[0.12em] uppercase text-charcoal">
                 Login
