@@ -211,19 +211,19 @@ export default async function HomePage() {
                 <Image src={IMG.cooking} alt="Home cooking by Nisha" fill className="object-cover group-hover:scale-105 transition-transform duration-700" sizes="(max-width:768px) 100vw, 50vw" />
                 <div className="absolute inset-0 bg-charcoal/55" />
                 <div className="absolute bottom-0 p-7 md:p-9 w-full">
-                  <div className="flex items-center gap-3 text-sand mb-3">
+                  <div className="flex items-center gap-3 text-white mb-3">
                     <ChefHat size={20} />
                     <span className="text-[11px] font-bold tracking-[0.25em] uppercase">Home Cooking</span>
                   </div>
-                  <h3 className="font-display text-2xl md:text-3xl text-ivory">Freshly prepared meals, made with care in the comfort of your home.</h3>
+                  <h3 className="font-display text-2xl md:text-3xl text-white">Freshly prepared meals, made with care in the comfort of your home.</h3>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {cookingTypes.map((t) => (
-                      <li key={t.id} className="text-xs font-semibold text-ivory/80 bg-ivory/15 backdrop-blur px-3 py-1.5 rounded-full">
+                      <li key={t.id} className="text-xs font-semibold text-white bg-charcoal/60 backdrop-blur px-3 py-1.5 rounded-full">
                         {t.name}
                       </li>
                     ))}
                   </ul>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ivory group-hover:gap-3 transition-all">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:gap-3 transition-all">
                     Explore Cooking Services <ArrowRight size={16} />
                   </span>
                 </div>
@@ -239,21 +239,21 @@ export default async function HomePage() {
                 <Image src={IMG.makeup} alt="Makeup artistry by Nisha" fill className="object-cover group-hover:scale-105 transition-transform duration-700" sizes="(max-width:768px) 100vw, 50vw" />
                 <div className="absolute inset-0 bg-charcoal/55" />
                 <div className="absolute bottom-0 p-7 md:p-9 w-full">
-                  <div className="flex items-center gap-3 text-sand mb-3">
+                  <div className="flex items-center gap-3 text-white mb-3">
                     <Sparkles size={20} />
                     <span className="text-[11px] font-bold tracking-[0.25em] uppercase">Makeup Services</span>
                   </div>
-                  <h3 className="font-display text-2xl md:text-3xl text-ivory">
+                  <h3 className="font-display text-2xl md:text-3xl text-white">
                     Feel confident and beautiful with makeup experiences tailored to your special moments.
                   </h3>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {makeupTypes.map((t) => (
-                      <li key={t.id} className="text-xs font-semibold text-ivory/80 bg-ivory/15 backdrop-blur px-3 py-1.5 rounded-full">
+                      <li key={t.id} className="text-xs font-semibold text-white bg-charcoal/60 backdrop-blur px-3 py-1.5 rounded-full">
                         {t.name}
                       </li>
                     ))}
                   </ul>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ivory group-hover:gap-3 transition-all">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white group-hover:gap-3 transition-all">
                     Explore Makeup Services <ArrowRight size={16} />
                   </span>
                 </div>
