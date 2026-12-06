@@ -345,21 +345,7 @@ export default async function HomePage() {
             <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-taupe">Made for real life</p>
             <h2 className="mt-3 max-w-3xl font-display text-4xl md:text-6xl">A little more care, for every kind of day.</h2>
           </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            <Link href="/services#home-cooking" className="neo-feature neo-persona-sage group p-7 md:p-8">
-              <span className="inline-flex border-2 border-black bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Everyday</span>
-              <ChefHat className="mt-10" size={30} />
-              <h3 className="mt-5 font-display text-3xl">Bring everyone to the table.</h3>
-              <p className="mt-3 text-sm leading-relaxed">Choose home cooking for thoughtful meals made in your own kitchen.</p>
-              <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold">Explore cooking <ArrowRight size={16} /></span>
-            </Link>
-            <Link href="/services#makeup" className="neo-feature neo-persona-yellow group p-7 md:p-8">
-              <span className="inline-flex border-2 border-black bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Celebrations</span>
-              <Sparkles className="mt-10" size={30} />
-              <h3 className="mt-5 font-display text-3xl">Make your moment yours.</h3>
-              <p className="mt-3 text-sm leading-relaxed">Find a makeup experience shaped around your event and personal style.</p>
-              <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold">Explore makeup <ArrowRight size={16} /></span>
-            </Link>
+          <div className="mt-12 max-w-2xl">
             <Link href="/book" className="neo-feature neo-persona-dark group p-7 text-white md:p-8">
               <span className="inline-flex border-2 border-black bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-charcoal">At home</span>
               <MapPin className="mt-10 text-beige" size={30} />
