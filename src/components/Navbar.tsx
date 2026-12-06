@@ -83,8 +83,8 @@ export function Navbar() {
               </Link>
             </>
           ) : (
-            <Link href="/auth/login" className="text-[13px] font-semibold tracking-[0.12em] uppercase text-greige hover:text-charcoal transition-colors">
-              Login
+            <Link href="/auth/login" className="btn btn-ghost !py-2.5 !px-5 text-sm">
+              <User size={15} /> User Login
             </Link>
           )}
           <Link href="/book" className="btn btn-primary !py-2.5 !px-6 text-sm">
@@ -125,19 +125,14 @@ export function Navbar() {
               Admin
             </Link>
             {authed ? (
-              <>
-                <Link href="/dashboard" className="text-sm font-semibold tracking-[0.12em] uppercase text-charcoal">
-                  My Account
-                </Link>
-              </>
+              <Link href="/dashboard" className="btn btn-ghost min-h-12 w-full">
+                <User size={16} /> My Account
+              </Link>
             ) : (
-              <Link href="/auth/login" className="text-sm font-semibold tracking-[0.12em] uppercase text-charcoal">
-                Login
+              <Link href="/auth/login" className="btn btn-ghost min-h-12 w-full">
+                <User size={16} /> User Login
               </Link>
             )}
-            <Link href="/book" className="btn btn-primary min-h-12 w-full">
-              Book a service
-            </Link>
           </div>
         </div>
       </div>

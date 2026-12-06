@@ -25,6 +25,10 @@ export const metadata: Metadata = {
   },
   description:
     "Thoughtful home cooking and beautiful makeup experiences, crafted by Nisha and delivered right to your doorstep.",
+  icons: {
+    icon: "/nishalogo.png",
+    apple: "/nishalogo.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
