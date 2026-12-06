@@ -43,7 +43,9 @@ const MAKEUP_FIELDS = [
 ];
 
 export function BookingWizard(props: Props) {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(
+    props.types.some((t) => t.id === props.preselectedServiceId) ? 1 : 0
+  );
   const [serviceTypeId, setServiceTypeId] = useState<string | null>(
     props.types.find((t) => t.id === props.preselectedServiceId)?.id ?? null
   );

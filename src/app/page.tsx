@@ -122,7 +122,7 @@ export default async function HomePage() {
             </div>
           </section>
 
-          <div className="booking-mockup animate-fade-up mx-auto w-full max-w-xl" role="img" aria-label="Illustration of the Nisha and Co booking experience">
+          <div className="booking-mockup animate-fade-up mx-auto w-full max-w-xl" aria-label="Choose a service to explore">
             <div className="mockup-topbar">
               <span className="mockup-dot" />
               <span className="mockup-dot" />
@@ -140,16 +140,30 @@ export default async function HomePage() {
                 </div>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="border-2 border-black bg-beige p-4">
+                <Link
+                  href="/services#home-cooking"
+                  aria-label="Explore home cooking services"
+                  className="group border-2 border-black bg-beige p-4 transition-transform hover:translate-x-1 hover:translate-y-1 hover:shadow-[4px_4px_0_#000] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                >
                   <ChefHat size={20} />
                   <p className="mt-5 text-sm font-bold uppercase tracking-wide">Home cooking</p>
                   <p className="mt-1 text-xs text-charcoal/70">Made in your kitchen</p>
-                </div>
-                <div className="border-2 border-black bg-ivory p-4 shadow-[4px_4px_0_#000]">
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide">
+                    Explore <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
+                <Link
+                  href="/services#makeup"
+                  aria-label="Explore makeup artistry services"
+                  className="group border-2 border-black bg-ivory p-4 shadow-[4px_4px_0_#000] transition-transform hover:translate-x-1 hover:translate-y-1 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                >
                   <Sparkles size={20} />
                   <p className="mt-5 text-sm font-bold uppercase tracking-wide">Makeup artistry</p>
                   <p className="mt-1 text-xs text-charcoal/70">For your special moment</p>
-                </div>
+                  <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide">
+                    Explore <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                  </span>
+                </Link>
               </div>
               <div className="mt-4 flex items-center justify-between border-2 border-black bg-charcoal p-4 text-white">
                 <div>
