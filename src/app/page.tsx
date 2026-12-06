@@ -9,7 +9,7 @@ import { waLink, generalWaMessage } from "@/lib/whatsapp";
 const IMG = {
   cooking: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1400&q=80",
   makeup: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=80",
-  about: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1200&q=80",
+  about: "/nishaimage.png",
 };
 
 const STEPS = [
@@ -290,14 +290,14 @@ export default async function HomePage() {
       <section id="about" className="py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8 grid md:grid-cols-2 gap-12 md:gap-20 items-center">
           <Reveal>
-            <div className="relative aspect-[4/5] rounded-3xl overflow-hidden">
-              <Image src={IMG.about} alt="Nisha — bridal makeup artistry" fill className="object-cover" sizes="(max-width:768px) 100vw, 50vw" />
+            <div className="relative aspect-[4/5] overflow-hidden border-2 border-black bg-ivory shadow-[8px_8px_0_#000]">
+              <Image src={IMG.about} alt="Nisha, founder of NISHA & CO." fill className="object-contain object-bottom" sizes="(max-width:768px) 100vw, 50vw" />
             </div>
           </Reveal>
           <Reveal delay={120}>
-            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-taupe">About Nisha</p>
+            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-taupe">Meet the Founder</p>
             <h2 className="font-display text-3xl md:text-5xl mt-3 leading-tight">
-              A personal service, <span className="italic text-taupe">by design.</span>
+              Meet Nisha, the founder behind <span className="italic text-taupe">NISHA &amp; CO.</span>
             </h2>
             <p className="mt-6 text-greige leading-relaxed">
               Nisha is an independent service provider who believes the best experiences happen at home.
