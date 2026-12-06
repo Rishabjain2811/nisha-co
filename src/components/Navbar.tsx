@@ -51,8 +51,8 @@ export function Navbar() {
   if (hideChrome) return null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/70 bg-ivory/80 shadow-[0_8px_30px_-24px_rgba(36,35,33,0.45)] backdrop-blur-xl">
-      <nav className="mx-auto max-w-7xl px-5 md:px-8 h-[72px] flex items-center justify-between">
+    <header className="sticky top-0 z-50 border-b-2 border-black bg-ivory">
+      <nav className="mx-auto max-w-7xl px-5 md:px-8 h-20 flex items-center justify-between">
         <Logo />
 
         <div className="hidden lg:flex items-center gap-8">
@@ -88,12 +88,12 @@ export function Navbar() {
             </Link>
           )}
           <Link href="/book" className="btn btn-primary !py-2.5 !px-6 text-sm">
-            Book Now
+            Book a service
           </Link>
         </div>
 
         <button
-          className="lg:hidden rounded-full border border-white/80 bg-white/65 p-2.5 text-charcoal shadow-sm backdrop-blur-xl transition-colors hover:bg-white"
+          className="lg:hidden border-2 border-black bg-cream p-2.5 text-charcoal shadow-[4px_4px_0_#000] transition-transform hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
           onClick={() => setOpen(!open)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -110,7 +110,7 @@ export function Navbar() {
         )}
       >
         <div className="px-4 pb-4 pt-2">
-          <div className="flex flex-col gap-5 rounded-3xl border border-white/80 bg-white/75 p-5 shadow-[0_18px_50px_-28px_rgba(36,35,33,0.4)] backdrop-blur-2xl">
+          <div className="mobile-panel flex flex-col gap-5 border-2 border-black bg-ivory p-5 shadow-[8px_8px_0_#000]">
             {LINKS.map((l) => (
               <Link
                 key={l.href}
@@ -136,7 +136,7 @@ export function Navbar() {
               </Link>
             )}
             <Link href="/book" className="btn btn-primary min-h-12 w-full">
-              Book Now
+              Book a service
             </Link>
           </div>
         </div>

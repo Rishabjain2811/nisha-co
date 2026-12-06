@@ -6,8 +6,8 @@ export function Footer() {
   return (
     <footer className="bg-charcoal text-ivory">
       <div className="mx-auto max-w-7xl px-5 md:px-8 py-16 md:py-20">
-        <div className="grid md:grid-cols-4 gap-12">
-          <div className="md:col-span-2">
+        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12">
+          <div>
             <Logo light />
             <p className="mt-5 text-sm text-ivory/60 max-w-sm leading-relaxed">
               Thoughtful home cooking and beautiful makeup experiences — crafted by Nisha and delivered
@@ -44,7 +44,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-ivory/10 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="mt-16 pt-8 border-t-2 border-ivory/20 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-ivory/40 tracking-wide">© 2026 NISHA & CO. All rights reserved.</p>
           <p className="text-xs text-ivory/40 tracking-wide">Cash after service · Home visits across your city</p>
         </div>

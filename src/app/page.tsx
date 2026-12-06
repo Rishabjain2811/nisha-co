@@ -81,52 +81,101 @@ export default async function HomePage() {
   return (
     <div>
       {/* ============ HERO ============ */}
-      <section className="relative isolate flex min-h-[min(900px,calc(100svh-72px))] items-start overflow-hidden bg-charcoal sm:min-h-[82svh] sm:items-center">
-        <picture className="absolute inset-0">
-          <source media="(max-width: 639px)" srcSet="/nishabg.png" />
-          <Image
-            src="/nishabgpc.png"
-            alt=""
-            fill
-            priority
-            className="object-cover object-center"
-            sizes="100vw"
-          />
-        </picture>
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(36,27,22,0.12)_0%,rgba(36,27,22,0.3)_52%,rgba(36,27,22,0.62)_100%)] sm:bg-[linear-gradient(90deg,rgba(24,19,16,0.76)_0%,rgba(24,19,16,0.56)_42%,rgba(24,19,16,0.08)_100%)]" />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/35 via-transparent to-charcoal/10 sm:hidden" />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 pt-3 sm:px-8 sm:py-16 md:py-20">
-          <div className="animate-fade-up -mx-3 rounded-[2rem] border border-white/40 bg-[#59483d]/35 px-5 py-[19px] shadow-[0_24px_80px_-32px_rgba(0,0,0,0.55)] backdrop-blur-[8px] sm:mx-0 sm:max-w-2xl sm:rounded-[2rem] sm:border-white/25 sm:bg-charcoal/35 sm:p-8 md:p-10 lg:max-w-[46rem]">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-ivory/95 backdrop-blur-md sm:mb-6 sm:text-xs sm:tracking-[0.25em]">
-              <span className="h-1.5 w-1.5 rounded-full bg-sand shadow-[0_0_10px_rgba(217,205,189,0.8)]" />
-              Home Cooking <span className="text-ivory/50">·</span> Makeup Artistry
+      <section className="neo-yellow relative overflow-hidden border-b-2 border-black">
+        <div className="mx-auto grid min-h-[calc(100svh-80px)] max-w-7xl items-center gap-14 px-5 py-16 md:grid-cols-2 md:px-8 lg:py-20">
+          <div className="animate-fade-up">
+            <p className="inline-flex items-center gap-2 rounded-full border-2 border-black bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider shadow-[3px_3px_0_#000]">
+              <span className="h-2 w-2 rounded-full bg-beige" />
+              Personal home services
             </p>
-            <h1 className="max-w-[13ch] font-display text-[clamp(2.65rem,11vw,4.5rem)] font-medium leading-[0.99] tracking-[-0.035em] text-ivory sm:max-w-[14ch] sm:text-6xl sm:leading-[1.02] lg:text-7xl">
-              Thoughtful care.
-              <br />
-              <span className="italic text-sand">Beautiful experiences.</span>
-              <br />
-              <span className="text-ivory">Right at your doorstep.</span>
+            <h1 className="mt-7 max-w-[10ch] font-display text-6xl leading-[0.88] tracking-tighter sm:text-7xl lg:text-8xl">
+              Care that comes <span className="text-transparent [-webkit-text-stroke:2px_#000]">home.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-6 text-ivory/85 sm:mt-6 sm:text-lg sm:leading-relaxed">
-              From comforting home-cooked meals to beautifully curated makeup experiences, discover
-              services designed around you.
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-charcoal/80">
+              Thoughtful home cooking and makeup artistry, personally tailored and delivered right to your doorstep.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:gap-4">
-              <Link href="/services" className="btn min-h-12 w-full !bg-ivory !text-charcoal shadow-lg shadow-black/15 hover:!bg-white sm:w-auto">
-                Explore Services <ArrowRight size={17} />
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+              <Link href="/book" className="btn btn-primary min-h-14 !px-7 !shadow-[8px_8px_0_#000]">
+                Book a service <ArrowRight size={18} />
               </Link>
-              <Link href="/book" className="btn min-h-12 w-full border border-white/45 bg-white/10 text-ivory backdrop-blur-md hover:bg-white/20 sm:w-auto">
-                Book an Appointment
+              <Link href="/services" className="hero-cta-secondary btn min-h-14 !px-7">
+                Explore services
               </Link>
             </div>
-            <div className="mt-6 flex items-center gap-2 text-[11px] font-medium tracking-wide text-ivory/70 sm:mt-7 sm:text-xs">
-              <span className="h-px w-7 bg-sand/70" />
-              Personal home visits · Booked with care
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-charcoal/70">
+              Home visits · Nisha confirms every request · Cash after service
+            </p>
+          </div>
+
+          <section className="border-b-2 border-black bg-white py-16 md:py-20">
+            <div className="mx-auto grid max-w-7xl gap-6 px-5 md:grid-cols-2 md:px-8">
+              <div className="neo-problem p-7 opacity-80 md:p-9">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-greige">A busy day</p>
+                <h2 className="mt-4 font-display text-3xl">Your plans shouldn’t start with another trip across town.</h2>
+                <p className="mt-4 text-sm leading-relaxed text-greige">Finding time for a meal or getting ready for an occasion can make an already full day feel even fuller.</p>
+              </div>
+              <div className="neo-solution p-7 md:p-9">
+                <p className="text-xs font-bold uppercase tracking-[0.18em]">A more personal way</p>
+                <h2 className="mt-4 font-display text-3xl">Thoughtful service, right where you are.</h2>
+                <p className="mt-4 text-sm leading-relaxed text-charcoal/80">Choose home cooking or makeup artistry, share what you need, and Nisha will review your request personally.</p>
+              </div>
+            </div>
+          </section>
+
+          <div className="booking-mockup animate-fade-up mx-auto w-full max-w-xl" role="img" aria-label="Illustration of the Nisha and Co booking experience">
+            <div className="mockup-topbar">
+              <span className="mockup-dot" />
+              <span className="mockup-dot" />
+              <span className="mockup-dot" />
+              <span className="ml-auto text-xs font-semibold tracking-wide text-white/80">NISHA &amp; CO. / BOOKING</span>
+            </div>
+            <div className="p-5 sm:p-7">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-greige">Your next step</p>
+                  <h2 className="mt-2 font-display text-2xl sm:text-3xl">Choose your experience</h2>
+                </div>
+                <div className="grid h-11 w-11 shrink-0 place-items-center border-2 border-black bg-beige">
+                  <Sparkles size={20} />
+                </div>
+              </div>
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                <div className="border-2 border-black bg-beige p-4">
+                  <ChefHat size={20} />
+                  <p className="mt-5 text-sm font-bold uppercase tracking-wide">Home cooking</p>
+                  <p className="mt-1 text-xs text-charcoal/70">Made in your kitchen</p>
+                </div>
+                <div className="border-2 border-black bg-ivory p-4 shadow-[4px_4px_0_#000]">
+                  <Sparkles size={20} />
+                  <p className="mt-5 text-sm font-bold uppercase tracking-wide">Makeup artistry</p>
+                  <p className="mt-1 text-xs text-charcoal/70">For your special moment</p>
+                </div>
+              </div>
+              <div className="mt-4 flex items-center justify-between border-2 border-black bg-charcoal p-4 text-white">
+                <div>
+                  <p className="text-xs uppercase tracking-widest text-white/70">A simple promise</p>
+                  <p className="mt-1 font-semibold">Personal care, at home.</p>
+                </div>
+                <span className="grid h-9 w-9 place-items-center border-2 border-black bg-ivory text-charcoal">
+                  <ArrowRight size={18} />
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </section>
+
+      <div className="neo-marquee" aria-label="Home cooking, makeup artistry, personal home visits, and booking with care">
+        <div className="neo-marquee-track" aria-hidden="true">
+          {Array.from({ length: 2 }).map((_, index) => (
+            <div className="flex" key={index}>
+              {["Home Cooking", "Makeup Artistry", "Personal Home Visits", "Booked With Care", "Cash After Service"].map((item) => (
+                <span className="neo-marquee-item" key={item}>{item} <span className="text-ivory">✳</span></span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ============ SERVICES ============ */}
       <section className="py-20 md:py-28">
@@ -143,10 +192,10 @@ export default async function HomePage() {
             <Reveal>
               <Link
                 href="/services#home-cooking"
-                className="group relative block rounded-3xl overflow-hidden min-h-[480px] card !border-0 shadow-sm hover:shadow-xl transition-shadow duration-500"
+                className="group relative block rounded-xl overflow-hidden min-h-[480px] border-2 border-black shadow-[8px_8px_0_#000] transition-transform duration-200 hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
               >
                 <Image src={IMG.cooking} alt="Home cooking by Nisha" fill className="object-cover group-hover:scale-105 transition-transform duration-700" sizes="(max-width:768px) 100vw, 50vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent" />
+                <div className="absolute inset-0 bg-charcoal/55" />
                 <div className="absolute bottom-0 p-7 md:p-9 w-full">
                   <div className="flex items-center gap-3 text-sand mb-3">
                     <ChefHat size={20} />
@@ -171,10 +220,10 @@ export default async function HomePage() {
             <Reveal delay={120}>
               <Link
                 href="/services#makeup"
-                className="group relative block rounded-3xl overflow-hidden min-h-[480px] card !border-0 shadow-sm hover:shadow-xl transition-shadow duration-500"
+                className="group relative block rounded-xl overflow-hidden min-h-[480px] border-2 border-black shadow-[8px_8px_0_#000] transition-transform duration-200 hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
               >
                 <Image src={IMG.makeup} alt="Makeup artistry by Nisha" fill className="object-cover group-hover:scale-105 transition-transform duration-700" sizes="(max-width:768px) 100vw, 50vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent" />
+                <div className="absolute inset-0 bg-charcoal/55" />
                 <div className="absolute bottom-0 p-7 md:p-9 w-full">
                   <div className="flex items-center gap-3 text-sand mb-3">
                     <Sparkles size={20} />
@@ -201,7 +250,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============ HOW IT WORKS ============ */}
-      <section id="how-it-works" className="py-20 md:py-28 bg-beige/50">
+      <section id="how-it-works" className="neo-dark-section border-y-2 border-black bg-charcoal py-20 text-ivory md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>
             <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-taupe">How It Works</p>
@@ -209,11 +258,13 @@ export default async function HomePage() {
           </Reveal>
           <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {STEPS.map((s, i) => (
-              <Reveal key={s.n} delay={i * 100}>
-                <div className="border-t border-charcoal/15 pt-6">
-                  <span className="font-display text-4xl text-taupe/60">{s.n}</span>
+              <Reveal key={s.n} delay={i * 100} className="neo-step-line">
+                <div className="relative z-10 border-t-2 border-white/20 pt-6">
+                  <span className="grid h-14 w-14 place-items-center rounded-full border-4 border-beige bg-charcoal font-display text-xl text-ivory">
+                    {s.n}
+                  </span>
                   <h3 className="font-display text-xl mt-3">{s.title}</h3>
-                  <p className="mt-2 text-sm text-greige leading-relaxed">{s.text}</p>
+                  <p className="mt-2 text-sm text-ivory/75 leading-relaxed">{s.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -252,18 +303,21 @@ export default async function HomePage() {
       </section>
 
       {/* ============ WHY CHOOSE ============ */}
-      <section className="py-20 md:py-24 bg-charcoal text-ivory">
+      <section className="neo-yellow border-y-2 border-black py-20 md:py-24">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>
-            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-sand">Why Choose Nisha</p>
+            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-charcoal">Why Choose Nisha</p>
             <h2 className="font-display text-3xl md:text-5xl mt-3">The NISHA & CO. standard</h2>
           </Reveal>
-          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {WHY.map((w, i) => (
               <Reveal key={w.title} delay={i * 80}>
-                <div>
-                  <h3 className="font-display text-xl text-sand">{w.title}</h3>
-                  <p className="mt-2 text-sm text-ivory/60 leading-relaxed">{w.text}</p>
+                <div className="neo-feature group h-full p-6">
+                  <div className="neo-icon-box">
+                    <span className="font-display text-lg">{String(i + 1).padStart(2, "0")}</span>
+                  </div>
+                  <h3 className="mt-6 font-display text-xl">{w.title}</h3>
+                  <p className="mt-2 text-sm text-greige leading-relaxed">{w.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -271,8 +325,40 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section className="bg-white py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <Reveal>
+            <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-taupe">Made for real life</p>
+            <h2 className="mt-3 max-w-3xl font-display text-4xl md:text-6xl">A little more care, for every kind of day.</h2>
+          </Reveal>
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            <Link href="/services#home-cooking" className="neo-feature neo-persona-sage group p-7 md:p-8">
+              <span className="inline-flex border-2 border-black bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Everyday</span>
+              <ChefHat className="mt-10" size={30} />
+              <h3 className="mt-5 font-display text-3xl">Bring everyone to the table.</h3>
+              <p className="mt-3 text-sm leading-relaxed">Choose home cooking for thoughtful meals made in your own kitchen.</p>
+              <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold">Explore cooking <ArrowRight size={16} /></span>
+            </Link>
+            <Link href="/services#makeup" className="neo-feature neo-persona-yellow group p-7 md:p-8">
+              <span className="inline-flex border-2 border-black bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider">Celebrations</span>
+              <Sparkles className="mt-10" size={30} />
+              <h3 className="mt-5 font-display text-3xl">Make your moment yours.</h3>
+              <p className="mt-3 text-sm leading-relaxed">Find a makeup experience shaped around your event and personal style.</p>
+              <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold">Explore makeup <ArrowRight size={16} /></span>
+            </Link>
+            <Link href="/book" className="neo-feature neo-persona-dark group p-7 text-white md:p-8">
+              <span className="inline-flex border-2 border-black bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-charcoal">At home</span>
+              <MapPin className="mt-10 text-beige" size={30} />
+              <h3 className="mt-5 font-display text-3xl">Make space for what matters.</h3>
+              <p className="mt-3 text-sm leading-relaxed text-white/75">Book a personal visit and enjoy the comfort of being at home.</p>
+              <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-ivory">Book a service <ArrowRight size={16} /></span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ============ TESTIMONIALS ============ */}
-      <section className="py-20 md:py-28">
+      <section className="bg-beige py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <Reveal>
             <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-taupe">Kind Words</p>
@@ -282,8 +368,8 @@ export default async function HomePage() {
           <div className="mt-12 grid md:grid-cols-3 gap-6">
             {TESTIMONIALS.map((t, i) => (
               <Reveal key={i} delay={i * 100}>
-                <figure className="card p-8 h-full flex flex-col">
-                  <div className="flex gap-1 text-taupe mb-5">
+                <figure className="neo-testimonial p-8 h-full flex flex-col">
+                  <div className="flex gap-1 text-[#f4c2c2] mb-5">
                     {Array.from({ length: 5 }).map((_, s) => <Star key={s} size={14} fill="currentColor" />)}
                   </div>
                   <blockquote className="font-display text-lg leading-relaxed flex-1">“{t.quote}”</blockquote>
@@ -298,7 +384,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============ FAQ ============ */}
-      <section id="faq" className="py-20 md:py-28 bg-beige/50">
+      <section id="faq" className="py-20 md:py-28 bg-ivory">
         <div className="mx-auto max-w-3xl px-5 md:px-8">
           <Reveal>
             <p className="text-[11px] font-bold tracking-[0.3em] uppercase text-taupe text-center">FAQ</p>
@@ -321,10 +407,10 @@ export default async function HomePage() {
       </section>
 
       {/* ============ WHATSAPP CTA ============ */}
-      <section className="py-20 md:py-28">
+      <section className="neo-yellow border-t-2 border-black py-20 md:py-28">
         <div className="mx-auto max-w-4xl px-5 md:px-8 text-center">
           <Reveal>
-            <MessageCircle size={36} className="mx-auto text-[#25D366]" />
+            <MessageCircle size={36} className="mx-auto text-charcoal" />
             <h2 className="font-display text-3xl md:text-5xl mt-5">Prefer to chat first?</h2>
             <p className="mt-4 text-greige max-w-xl mx-auto">
               Message Nisha directly on WhatsApp for quick questions about availability, menus or looks.
